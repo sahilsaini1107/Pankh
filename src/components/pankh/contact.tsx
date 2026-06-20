@@ -72,11 +72,10 @@ export function Contact() {
                     </div>
                     <div>
                       <label className="text-sm font-medium text-foreground mb-1.5 block">
-                        Company <span className="text-destructive">*</span>
+                        Company / Individual
                       </label>
                       <Input
-                        placeholder="Your Company"
-                        required
+                        placeholder="Your Company or Individual"
                         value={formData.company}
                         onChange={(e) => handleChange('company', e.target.value)}
                         className="h-11"
@@ -104,7 +103,7 @@ export function Contact() {
                       </label>
                       <Input
                         type="tel"
-                        placeholder="+91 98765 43210"
+                        placeholder="+91 8949676260"
                         value={formData.phone}
                         onChange={(e) => handleChange('phone', e.target.value)}
                         className="h-11"
@@ -204,25 +203,25 @@ export function Contact() {
               <div className="rounded-2xl bg-card border border-border p-6">
                 <h3 className="text-base font-semibold text-foreground mb-4">Quick Contact</h3>
                 <div className="space-y-4">
-                  <a href="mailto:hello@pankh.dev" className="flex items-center gap-3 p-3 rounded-xl bg-secondary/50 hover:bg-secondary transition-colors group">
+                  <a href="mailto:pankh.space@gmail.com" className="flex items-center gap-3 p-3 rounded-xl bg-secondary/50 hover:bg-secondary transition-colors group">
                     <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center">
                       <Mail size={18} className="text-primary" />
                     </div>
                     <div>
                       <p className="text-xs text-muted-foreground">Email</p>
                       <p className="text-sm font-medium text-foreground group-hover:text-primary transition-colors">
-                        hello@pankh.dev
+                        pankh.space@gmail.com
                       </p>
                     </div>
                   </a>
-                  <a href="tel:+919876543210" className="flex items-center gap-3 p-3 rounded-xl bg-secondary/50 hover:bg-secondary transition-colors group">
+                  <a href="tel:+918949676260" className="flex items-center gap-3 p-3 rounded-xl bg-secondary/50 hover:bg-secondary transition-colors group">
                     <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center">
                       <Phone size={18} className="text-primary" />
                     </div>
                     <div>
                       <p className="text-xs text-muted-foreground">Phone</p>
                       <p className="text-sm font-medium text-foreground group-hover:text-primary transition-colors">
-                        +91 98765 43210
+                        +91 8949676260
                       </p>
                     </div>
                   </a>
