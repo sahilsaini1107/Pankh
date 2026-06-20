@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pankh - Website & Brand Specification</title>
+<style>
+  @page {
+    size: A4;
+    margin: 0;
+  }
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 210mm;
+    height: 297mm;
+    background: #f5f5f4;
+    font-family: 'Carlito', 'Noto Sans SC', sans-serif;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .cover {
+    position: relative;
+    width: 210mm;
+    height: 297mm;
+    background: #f5f5f4;
+    overflow: hidden;
+  }
+
+  /* Layer 1: Decorative elements */
+  .deco-line-v {
+    position: absolute;
+    top: 0;
+    left: 42mm;
+    width: 0.6px;
+    height: 100%;
+    background: rgba(120, 108, 73, 0.15);
+  }
+  .deco-line-h {
+    position: absolute;
+    top: 120mm;
+    left: 0;
+    width: 100%;
+    height: 0.6px;
+    background: rgba(120, 108, 73, 0.12);
+  }
+  .deco-circle {
+    position: absolute;
+    top: 22mm;
+    right: 22mm;
+    width: 90mm;
+    height: 90mm;
+    border-radius: 50%;
+    border: 0.5px solid rgba(120, 108, 73, 0.1);
+  }
+  .deco-dot {
+    position: absolute;
+    bottom: 30mm;
+    left: 28mm;
+    width: 6mm;
+    height: 6mm;
+    border-radius: 50%;
+    background: rgba(80, 53, 162, 0.15);
+  }
+
+  /* Layer 2: Structural lines */
+  .struct-accent {
+    position: absolute;
+    top: 44mm;
+    left: 22mm;
+    width: 14mm;
+    height: 2px;
+    background: #5035a2;
+  }
+
+  /* Layer 3: Text content */
+  .kicker {
+    position: absolute;
+    top: 50mm;
+    left: 22mm;
+    font-size: 11pt;
+    font-weight: 400;
+    letter-spacing: 3pt;
+    color: rgba(25, 24, 22, 0.5);
+    text-transform: uppercase;
+  }
+
+  .hero-title {
+    position: absolute;
+    top: 62mm;
+    left: 22mm;
+    width: 166mm;
+    font-size: 38pt;
+    font-weight: 700;
+    line-height: 1.15;
+    color: #191816;
+  }
+
+  .meta {
+    position: absolute;
+    top: 140mm;
+    left: 22mm;
+    font-size: 14pt;
+    font-weight: 400;
+    color: #786c49;
+    line-height: 1.5;
+  }
+
+  .summary {
+    position: absolute;
+    top: 175mm;
+    left: 22mm;
+    width: 130mm;
+    font-size: 11pt;
+    font-weight: 400;
+    line-height: 1.7;
+    color: rgba(25, 24, 22, 0.65);
+  }
+
+  .footer-left {
+    position: absolute;
+    bottom: 22mm;
+    left: 22mm;
+    font-size: 9pt;
+    color: rgba(25, 24, 22, 0.4);
+    letter-spacing: 1pt;
+    text-transform: uppercase;
+  }
+
+  .footer-right {
+    position: absolute;
+    bottom: 22mm;
+    right: 22mm;
+    font-size: 9pt;
+    color: rgba(25, 24, 22, 0.4);
+  }
+</style>
+</head>
+<body>
+<div class="cover">
+  <!-- Layer 1: Decorative -->
+  <div class="deco-line-v"></div>
+  <div class="deco-line-h"></div>
+  <div class="deco-circle"></div>
+  <div class="deco-dot"></div>
+
+  <!-- Layer 2: Structural -->
+  <div class="struct-accent"></div>
+
+  <!-- Layer 3: Text -->
+  <div class="kicker">Pankh</div>
+  <div class="hero-title">Website &amp; Brand<br>Specification</div>
+  <div class="meta">Complete Brand Identity, Content Strategy,<br>Architecture &amp; Design Direction</div>
+  <div class="summary">
+    A comprehensive specification defining Pankh's brand positioning, website architecture, 
+    page-level content strategy, technical stack, SEO requirements, and design direction 
+    for building a world-class, premium, enterprise-grade digital presence.
+  </div>
+  <div class="footer-left">Confidential</div>
+  <div class="footer-right">2026</div>
+</div>
+</body>
+</html>
