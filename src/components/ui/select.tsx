@@ -67,6 +67,8 @@ function SelectContent({
           className
         )}
         position={position}
+        // Keeps the list below the fixed header.
+        collisionPadding={{ top: 76, bottom: 12, left: 12, right: 12 }}
         {...props}
       >
         <SelectScrollUpButton />
