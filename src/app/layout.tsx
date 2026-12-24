@@ -5,7 +5,7 @@ import "./globals.css";
 import { Toaster } from "@/components/ui/toaster";
 
 export const metadata: Metadata = {
-  title: "Pankh — Building Intelligent Products, Financial Systems & AI-Powered Businesses",
+  title: "Pankh | Freelance AI & Software Engineering by Sahil Saini",
   description:
     "Pankh builds custom software, financial platforms and AI agents. Connect existing tools through MCP, automate daily work and migrate data with checks at every step.",
   keywords: [
@@ -20,19 +20,19 @@ export const metadata: Metadata = {
     "Pankh",
     "End-to-End Development",
   ],
-  authors: [{ name: "Pankh" }],
+  authors: [{ name: "Sahil Saini" }],
   openGraph: {
-    title: "Pankh — From Idea to Intelligent Product",
+    title: "Pankh | Freelance AI & Software Engineering by Sahil Saini",
     description:
-      "We partner with founders, startups, and enterprises to design, build, automate, and scale products that create lasting business value.",
+      "Work directly with Sahil Saini or hire a project team for custom software, AI agents, MCP integrations and data pipelines.",
     type: "website",
     siteName: "Pankh",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Pankh — From Idea to Intelligent Product",
+    title: "Pankh | Freelance AI & Software Engineering by Sahil Saini",
     description:
-      "We partner with founders, startups, and enterprises to design, build, automate, and scale products that create lasting business value.",
+      "Work directly with Sahil Saini or hire a project team for custom software, AI agents, MCP integrations and data pipelines.",
   },
 };
 

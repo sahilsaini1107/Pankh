@@ -7,14 +7,12 @@ import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 
 const navLinks = [
-  { label: 'Workflows', href: '#workflows' },
   { label: 'Services', href: '#services' },
   { label: 'Work', href: '#work' },
-  { label: 'Why Pankh', href: '#why-pankh' },
   { label: 'Industries', href: '#industries' },
+  { label: 'Hire us', href: '#programs' },
   { label: 'Process', href: '#process' },
   { label: 'Technology', href: '#tech-stack' },
-  { label: 'About', href: '#about' },
 ];
 
 export function Navigation() {
@@ -48,7 +46,7 @@ export function Navigation() {
           'fixed top-0 left-0 right-0 z-50 transition-all duration-300',
           scrolled
             ? 'bg-background/80 backdrop-blur-xl border-b border-border shadow-sm'
-            : 'bg-transparent'
+            : 'bg-background/95'
         )}
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -93,7 +91,7 @@ export function Navigation() {
                   document.querySelector('#contact')?.scrollIntoView({ behavior: 'smooth' });
                 }}
               >
-                Book Discovery Call
+                Start a project
               </Button>
             </div>
 
@@ -145,16 +143,7 @@ export function Navigation() {
                   </a>
                 ))}
                 <div className="mt-4 pt-4 border-t border-border space-y-2">
-                  <Button
-                    variant="outline"
-                    className="w-full"
-                    onClick={() => {
-                      setMobileOpen(false);
-                      document.querySelector('#contact')?.scrollIntoView({ behavior: 'smooth' });
-                    }}
-                  >
-                    Contact
-                  </Button>
+
                   <Button
                     className="w-full bg-primary hover:bg-primary/90 text-primary-foreground"
                     onClick={() => {
@@ -162,7 +151,7 @@ export function Navigation() {
                       document.querySelector('#contact')?.scrollIntoView({ behavior: 'smooth' });
                     }}
                   >
-                    Book Discovery Call
+                    Start a project
                   </Button>
                 </div>
               </nav>

@@ -1,5 +1,6 @@
 'use client';
 
+import { models } from './programs';
 import { useState } from 'react';
 import { AnimatedSection } from './animated-section';
 import { Button } from '@/components/ui/button';
@@ -14,7 +15,7 @@ import {
 } from '@/components/ui/select';
 import { ArrowRight, Send, Mail, Phone, MapPin, Linkedin } from 'lucide-react';
 
-export function Contact() {
+export function Contact({interest,choose,model,setModel}:{interest:string;choose:(value:string)=>void;model:string;setModel:(value:string)=>void}) {
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -29,6 +30,7 @@ export function Contact() {
   const [pending, setPending] = useState(false);
   const [error, setError] = useState('');
 
+  const inquiry={...formData,interest,model};
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (pending) return;
@@ -38,7 +40,7 @@ export function Contact() {
       const result = await fetch('/api/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(formData),
+        body: JSON.stringify(inquiry),
       });
       if (result.status === 400) {
         setError('Check your name, email and project description.');
@@ -69,8 +71,7 @@ export function Contact() {
             What would you like to build or automate?
           </h2>
           <p className="mt-4 text-lg text-muted-foreground max-w-2xl mx-auto">
-            Tell us about your project or request a free discovery call.
-            We respond within 24 hours.
+            Describe the task, your current tools and what a good result looks like. I’ll reply with questions or suggest a time for a free discovery call.
           </p>
         </AnimatedSection>
 
@@ -80,6 +81,13 @@ export function Contact() {
             <div className="rounded-2xl bg-card border border-border p-6 sm:p-8">
               {!submitted ? (
                 <form onSubmit={handleSubmit} className="space-y-5">
+                  {interest&&<div className="flex items-center justify-between gap-2 rounded-lg bg-primary/10 p-3 text-sm text-primary"><span>{interest}</span><button type="button" onClick={()=>choose('')} className="underline">Remove</button></div>}
+                  <label className="block text-sm font-medium">How would you like to work?
+                   <select value={model} onChange={e=>setModel(e.target.value)} className="mt-2 block h-11 w-full rounded-lg border px-3">
+                   <option value="">Help me decide</option>
+                   {models.map(m=><option key={m.tag} value={m.tag}>{m.title}</option>)}
+                   </select>
+                  </label>
                   <div className="grid sm:grid-cols-2 gap-5">
                     <div>
                       <label htmlFor="inquiry-name" className="text-sm font-medium text-foreground mb-1.5 block">
@@ -96,11 +104,11 @@ export function Contact() {
                     </div>
                     <div>
                       <label htmlFor="inquiry-company" className="text-sm font-medium text-foreground mb-1.5 block">
-                        Company / Individual
+                        Company (optional)
                       </label>
                       <Input
                         id="inquiry-company"
-                        placeholder="Your Company or Individual"
+                        placeholder="Leave blank for personal projects"
                         value={formData.company}
                         onChange={(e) => handleChange('company', e.target.value)}
                         className="h-11"
@@ -148,7 +156,11 @@ export function Contact() {
                           <SelectValue placeholder="Select budget range" />
                         </SelectTrigger>
                         <SelectContent>
-                          <SelectItem value="<25k">$10K - $25K</SelectItem>
+                          <SelectItem value="discuss">Need an estimate</SelectItem>
+                          <SelectItem value="under-1k">Under $1K</SelectItem>
+                          <SelectItem value="1k-5k">$1K - $5K</SelectItem>
+                          <SelectItem value="5k-10k">$5K - $10K</SelectItem>
+                          <SelectItem value="10k-25k">$10K - $25K</SelectItem>
                           <SelectItem value="25k-50k">$25K - $50K</SelectItem>
                           <SelectItem value="50k-100k">$50K - $100K</SelectItem>
                           <SelectItem value="100k-250k">$100K - $250K</SelectItem>
@@ -193,7 +205,7 @@ export function Contact() {
                   {error && (
                     <p role="alert" className="text-sm text-destructive">
                       {error}{' '}
-                      <a className="underline" href={'mailto:pankh.space@gmail.com?subject=Pankh%20inquiry&body=' + encodeURIComponent(Object.entries(formData).filter(([,v]) => v).map(([k,v]) => k + ': ' + v).join('\n'))}>Open email draft</a>
+                      <a className="underline" href={'mailto:pankh.space@gmail.com?subject=Pankh%20inquiry&body=' + encodeURIComponent(Object.entries(inquiry).filter(([,v]) => v).map(([k,v]) => k + ': ' + v).join('\n'))}>Open email draft</a>
                     </p>
                   )}
                   <Button
@@ -215,13 +227,13 @@ export function Contact() {
                   </div>
                   <h3 className="text-xl font-semibold text-foreground">Request received</h3>
                   <p className="mt-2 text-muted-foreground">
-                    Thank you for reaching out. We&apos;ll get back to you within 24 hours.
+                    Thank you for reaching out. I’ll follow up by email.
                   </p>
                   <Button
                     variant="outline"
                     className="mt-6"
                     onClick={() => {
-                      setSubmitted(false);
+                      setSubmitted(false); choose(''); setModel('');
                       setFormData({ name: '', email: '', company: '', phone: '', budget: '', timeline: '', message: '' });
                     }}
                   >
@@ -291,10 +303,10 @@ export function Contact() {
                 <h3 className="text-base font-semibold text-foreground mb-4">What Happens Next?</h3>
                 <div className="space-y-3">
                   {[
-                    { step: '1', text: 'We review your inquiry within 24 hours' },
+                    { step: '1', text: 'I review your brief and preferred way of working' },
                     { step: '2', text: 'Schedule a free discovery call' },
                     { step: '3', text: 'Receive a tailored proposal & timeline' },
-                    { step: '4', text: 'Kick off your project with our team' },
+                    { step: '4', text: 'Agree on scope, ownership and milestones' },
                   ].map((item) => (
                     <div key={item.step} className="flex items-start gap-3">
                       <div className="w-6 h-6 rounded-full bg-primary text-primary-foreground text-xs font-bold flex items-center justify-center flex-shrink-0 mt-0.5">
