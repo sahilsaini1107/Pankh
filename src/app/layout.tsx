@@ -1,22 +1,13 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { GeistSans } from "geist/font/sans";
+import { GeistMono } from "geist/font/mono";
 import "./globals.css";
 import { Toaster } from "@/components/ui/toaster";
-
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
 
 export const metadata: Metadata = {
   title: "Pankh — Building Intelligent Products, Financial Systems & AI-Powered Businesses",
   description:
-    "Pankh is a Product Engineering, AI Innovation, and Financial Technology Company. We design, build, automate, and scale software products, AI systems, and financial platforms for ambitious businesses.",
+    "Pankh builds custom software, financial platforms and AI agents. Connect existing tools through MCP, automate daily work and migrate data with checks at every step.",
   keywords: [
     "Software Development Company",
     "Product Engineering Company",
@@ -53,7 +44,7 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased bg-background text-foreground`}
+        className={`${GeistSans.variable} ${GeistMono.variable} antialiased bg-background text-foreground`}
       >
         {children}
         <Toaster />

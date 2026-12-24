@@ -73,7 +73,7 @@
   --secondary: #f1f0ef;
   --secondary-foreground: #191816;
   --muted: #f1f0ef;
-  --muted-foreground: #8e8c85;
+  --muted-foreground: #65635d;
   --accent: #5035a2;
   --accent-foreground: #ffffff;
   --destructive: #8d4d47;
@@ -184,4 +184,11 @@
 
 .animate-pulse-glow {
   animation: pulse-glow 3s ease-in-out infinite;
+}
+
+html { scroll-padding-top: 5rem; }
+main { overflow-x: clip; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
 }

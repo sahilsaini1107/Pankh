@@ -1,12 +1,13 @@
 'use client';
 
+import { useState } from 'react';
 import { AnimatedSection } from './animated-section';
 
 const steps = [
   {
     number: '01',
     title: 'Discovery',
-    description: 'Understand the business problem, users, and constraints through stakeholder interviews and market analysis.',
+    description: 'Map your workflow, its users and the decisions that need human approval.',
     color: 'bg-primary',
   },
   {
@@ -18,13 +19,13 @@ const steps = [
   {
     number: '03',
     title: 'Architecture',
-    description: 'Design the technical architecture including system design, data models, and integration points.',
+    description: 'Define tool permissions, data models and API contracts.',
     color: 'bg-pankh-header',
   },
   {
     number: '04',
     title: 'Design',
-    description: 'Create UI/UX designs with user flows, wireframes, and high-fidelity prototypes for validation.',
+    description: 'Test a prototype with sample inputs and review exceptions together.',
     color: 'bg-pankh-info',
   },
   {
@@ -59,7 +60,20 @@ const steps = [
   },
 ];
 
+const deliverables = [
+  'A workflow map with the current cost, error rate and approval rules.',
+  'A release plan with measurable acceptance criteria.',
+  'A system diagram showing data sources, permissions and integrations.',
+  'A prototype you can try with representative tasks.',
+  'Versioned application code and deployment scripts.',
+  'A test report covering tool failures, permissions and edge cases.',
+  'A staged release with health checks and a rollback plan.',
+  'Capacity and cost measurements under realistic traffic.',
+  'Monitoring dashboards, an incident guide and a handover session.',
+];
+
 export function Process() {
+  const [active, setActive] = useState(0);
   return (
     <section id="process" className="py-20 lg:py-28 bg-secondary/50">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -71,8 +85,7 @@ export function Process() {
             From Concept to Scale in 9 Steps
           </h2>
           <p className="mt-4 text-lg text-muted-foreground max-w-2xl mx-auto">
-            A structured, repeatable methodology that takes your idea from discovery to production
-            and beyond. No ad-hoc development — just proven process.
+            We start by mapping a task with you, test a prototype against real examples and roll out in stages with monitoring and a rollback plan.
           </p>
         </AnimatedSection>
 
@@ -80,25 +93,31 @@ export function Process() {
         <div className="hidden lg:block">
           <div className="relative">
             {/* Connecting line */}
-            <div className="absolute top-12 left-0 right-0 h-px bg-border" />
+            <div className="absolute top-6 left-[5%] right-[5%] h-px bg-border" />
 
+            <div aria-hidden className="absolute top-6 left-[5%] h-px bg-primary transition-all duration-500" style={{width: (active / (steps.length - 1)) * 90 + '%'}} />
             <div className="grid grid-cols-9 gap-4">
               {steps.map((step, index) => (
                 <AnimatedSection key={step.number} delay={index * 0.08}>
                   <div className="relative flex flex-col items-center text-center">
-                    {/* Step circle */}
-                    <div className={`relative z-10 w-12 h-12 rounded-full ${step.color} flex items-center justify-center shadow-lg mb-4`}>
-                      <span className="text-sm font-bold text-white">{step.number}</span>
-                    </div>
-
-                    <h3 className="text-sm font-semibold text-foreground">{step.title}</h3>
-                    <p className="mt-2 text-xs text-muted-foreground leading-relaxed max-w-[140px]">
-                      {step.description}
-                    </p>
+                    <button aria-pressed={active === index} onClick={() => setActive(index)} className="group flex flex-col items-center gap-4">
+                      <span className={`relative grid size-12 place-items-center rounded-full text-sm font-bold text-white shadow-md transition group-hover:scale-105 ${step.color} ${index===active?'ring-4 ring-primary/20':''}`}>{step.number}</span>
+                      <span className="text-sm font-semibold">{step.title}</span>
+                    </button>
                   </div>
                 </AnimatedSection>
               ))}
             </div>
+          </div>
+        </div>
+
+        <div className="mt-8 hidden rounded-2xl border bg-card p-7 lg:block" aria-live="polite">
+          <p className="mb-2 text-sm font-semibold text-primary">{steps[active].number} / {steps[active].title}</p>
+          <p>{steps[active].description}</p>
+          <p className="mt-3 text-sm text-muted-foreground"><strong>You receive</strong> · {deliverables[active]}</p>
+          <div className="mt-4 flex gap-5 text-sm font-medium text-primary">
+            <button disabled={active === 0} className="disabled:opacity-40" onClick={()=>setActive(active-1)}>← Previous</button>
+            <button disabled={active === steps.length-1} className="disabled:opacity-40" onClick={()=>setActive(active+1)}>Next step →</button>
           </div>
         </div>
 
@@ -120,6 +139,7 @@ export function Process() {
                   <p className="mt-1 text-sm text-muted-foreground leading-relaxed">
                     {step.description}
                   </p>
+                  <p className="mt-2 text-sm text-primary">{deliverables[index]}</p>
                 </div>
               </div>
             </AnimatedSection>

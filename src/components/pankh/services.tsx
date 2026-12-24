@@ -2,7 +2,7 @@
 
 import { AnimatedSection } from './animated-section';
 import {
-  Code2,
+  Code2, Plug, Database, Layers,
   BrainCircuit,
   Workflow,
   Landmark,
@@ -23,7 +23,7 @@ const services = [
   {
     icon: BrainCircuit,
     title: 'AI & Agentic Systems',
-    description: 'Autonomous AI solutions including agent frameworks, RAG pipelines, and intelligent workflow automation.',
+    description: 'Custom agents use your documents to answer questions, choose tools and ask for approval before sensitive actions.',
     highlights: ['AI Agents', 'RAG Systems', 'LLM Integration', 'Agentic Workflows'],
     gradient: 'from-pankh-accent2/20 to-pankh-accent2/5',
     iconColor: 'text-pankh-accent2',
@@ -31,10 +31,34 @@ const services = [
   {
     icon: Workflow,
     title: 'Workflow Automation',
-    description: 'Business process automation that eliminates manual bottlenecks and improves operational efficiency.',
+    description: 'Automate repetitive tasks like email follow-ups, appointment reminders and weekly reports. Failed steps retry safely or go to a person.',
     highlights: ['Process Mining', 'Automation Design', 'Integration', 'Scalable Pipelines'],
     gradient: 'from-pankh-header/20 to-pankh-header/5',
     iconColor: 'text-pankh-header',
+  },
+  {
+    icon: Plug,
+    title: 'MCP & System Integrations',
+    description: 'We build Model Context Protocol servers so assistants can use approved features of your software, from a stock lookup to creating a ticket.',
+    highlights: ['MCP servers', 'REST APIs', 'Webhooks', 'Access controls'],
+    gradient: 'from-primary/20 to-primary/5',
+    iconColor: 'text-primary',
+  },
+  {
+    icon: Database,
+    title: 'Data Processing & Migration',
+    description: 'Extract fields from PDFs and spreadsheets, merge duplicate records and reconcile totals before moving data to a new system.',
+    highlights: ['Data cleanup', 'Validation', 'Migration', 'Reporting'],
+    gradient: 'from-pankh-info/20 to-pankh-info/5',
+    iconColor: 'text-pankh-info',
+  },
+  {
+    icon: Layers,
+    title: 'Legacy Modernization',
+    description: 'Keep the system your team relies on. We add APIs, approval screens and AI assistants around older applications without a full rewrite.',
+    highlights: ['Legacy APIs', 'ERP integration', 'Phased upgrades'],
+    gradient: 'from-pankh-success/20 to-pankh-success/5',
+    iconColor: 'text-pankh-success',
   },
   {
     icon: Landmark,
@@ -55,7 +79,7 @@ const services = [
   {
     icon: Wrench,
     title: 'Maintenance & Support',
-    description: 'Long-term technical partnership including monitoring, optimization, and evolutionary architecture.',
+    description: 'We take over existing code, investigate slow screens, fix bugs and monitor releases after launch.',
     highlights: ['24/7 Monitoring', 'Performance Tuning', 'Bug Fixes', 'Architecture Evolution'],
     gradient: 'from-pankh-success/20 to-pankh-success/5',
     iconColor: 'text-pankh-success',
@@ -74,15 +98,14 @@ export function Services() {
             End-to-End Technology Services
           </h2>
           <p className="mt-4 text-lg text-muted-foreground max-w-2xl mx-auto">
-            We don&apos;t just write code — we partner with you to build, scale, and maintain
-            products that drive real business outcomes.
+            Start with a single task, modernize a system you already run, or build a new product with us.
           </p>
         </AnimatedSection>
 
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
           {services.map((service, index) => (
             <AnimatedSection key={service.title} delay={index * 0.08}>
-              <div className="group relative p-6 rounded-2xl bg-card border border-border hover:border-primary/30 hover:shadow-xl hover:shadow-primary/5 transition-all duration-300 h-full cursor-pointer overflow-hidden">
+              <div className="group relative p-6 rounded-2xl bg-card border border-border hover:border-primary/30 hover:shadow-xl hover:shadow-primary/5 transition-all duration-300 h-full overflow-hidden">
                 {/* Gradient background on hover */}
                 <div className={`absolute inset-0 bg-gradient-to-br ${service.gradient} opacity-0 group-hover:opacity-100 transition-opacity duration-300`} />
 
@@ -110,9 +133,7 @@ export function Services() {
                     ))}
                   </div>
 
-                  <div className="mt-4 flex items-center gap-1 text-sm font-medium text-primary opacity-0 group-hover:opacity-100 transition-all duration-300 translate-y-2 group-hover:translate-y-0">
-                    Learn more <ArrowRight size={14} />
-                  </div>
+                  <a href="#contact" className="mt-4 inline-flex items-center gap-1 text-sm font-medium text-primary hover:underline" aria-label={`Discuss ${service.title}`}>Discuss a project <ArrowRight size={14} /></a>
                 </div>
               </div>
             </AnimatedSection>
