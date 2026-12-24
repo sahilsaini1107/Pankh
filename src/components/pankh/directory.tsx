@@ -2,6 +2,8 @@
 import { useState } from "react";
 import { Braces, Network, Search } from "lucide-react";
 import { groups, tools } from "./tools";
+import { useInquiry } from "./inquiry";
+import { useDialogLink } from "./use-dialog-link";
 import {
   Dialog,
   DialogClose,
@@ -13,6 +15,8 @@ import {
 } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 export function Directory() {
+  const { choose } = useInquiry();
+  const { follow, onCloseAutoFocus } = useDialogLink();
   const [query, setQuery] = useState("");
   const [open, setOpen] = useState(false);
   const matches = groups.flatMap(([name, ids]) =>
@@ -24,10 +28,10 @@ export function Directory() {
   );
   const visible = open || query ? matches : matches.slice(0, 10);
   return (
-    <div className="mt-10 rounded-2xl border bg-card p-5 sm:p-8">
+    <div className="panel p-5 sm:p-8">
       <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h3 className="text-xl font-semibold">Explore integrations</h3>
+          <h3 className="text-xl font-semibold">Find your tools</h3>
           <p className="mt-1 text-sm text-muted-foreground">
             Select a tool to see what it can do in a workflow.
           </p>
@@ -63,7 +67,7 @@ export function Directory() {
                 )}
                 {name}
               </DialogTrigger>
-              <DialogContent>
+              <DialogContent onCloseAutoFocus={onCloseAutoFocus}>
                 <DialogHeader>
                   <DialogTitle>{name}</DialogTitle>
                   <DialogDescription>{description}</DialogDescription>
@@ -71,9 +75,13 @@ export function Directory() {
                 <DialogClose asChild>
                   <a
                     href="#contact"
+                    onClick={() => {
+                      choose("Using " + name);
+                      follow("#contact");
+                    }}
                     className="text-sm font-medium text-primary"
                   >
-                    Discuss an integration
+                    Ask about using {name}
                   </a>
                 </DialogClose>
               </DialogContent>
@@ -95,7 +103,7 @@ export function Directory() {
           >
             {open
               ? "Show fewer tools"
-              : "Explore all " + matches.length + " tools"}
+              : "Show all " + matches.length + " tools"}
           </Button>
         </div>
       )}

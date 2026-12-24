@@ -23,23 +23,18 @@ export function Hero() {
               Independent engineer + project team
             </div>
             <h1>
-              Custom software.
-              <br />
-              <em>AI agents.</em>
-              <br />
-              Less busywork.
+              Your industry is <em className="sm:whitespace-nowrap">going agentic.</em>{" "}
+              <span className="whitespace-nowrap">Go first.</span>
             </h1>
             <p>
-              I’m Sahil Saini. I build software, connect your tools and turn
-              repetitive work into reliable AI workflows. Work with me directly
-              or bring in my team for a larger build.
+              An AI agent reads a request, checks your systems and does the next step, with your approval where it matters. I’m Sahil Saini. My team and I build agents, automate workflows and connect the software you already use. Hire me alone or with the team.
             </p>
             <div className="flex flex-wrap gap-3">
               <a className="studio-cta" href="#contact">
                 Tell me about your project <ArrowUpRight />
               </a>
               <a className="studio-cta ghost" href="#work">
-                See the work <ArrowDown />
+                See examples <ArrowDown />
               </a>
             </div>
           </div>

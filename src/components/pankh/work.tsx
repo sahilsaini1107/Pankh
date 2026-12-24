@@ -1,9 +1,11 @@
 "use client";
-import { useState } from "react";
+import { useRef, useState } from "react";
+import { flushSync } from "react-dom";
+import Link from "next/link";
 import { ChevronDown } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { ProjectPreview } from "./project-preview";
-import { AnimatedSection } from "./animated-section";
+import { cn } from "@/lib/utils";
 
 const projects = [
   [
@@ -13,6 +15,14 @@ const projects = [
     "Answer order questions from verified store records.",
     "The agent searches the policy library, checks Shopify and hands uncertain cases to a person with the conversation attached.",
     "WhatsApp · Shopify · OpenAI · Pinecone",
+  ],
+  [
+    "invoicechaser",
+    "InvoiceChaser",
+    "Automation",
+    "Follow up on overdue invoices and stop when paid.",
+    "Match payment events to open invoices, then cancel scheduled reminders when the balance clears. Route mismatches to finance.",
+    "n8n · Razorpay · Stripe · PostgreSQL",
   ],
   [
     "leadforge-automation",
@@ -39,14 +49,6 @@ const projects = [
     "WhatsApp · Google Calendar · Supabase",
   ],
   [
-    "invoicechaser",
-    "InvoiceChaser",
-    "Automation",
-    "Follow up on overdue invoices and stop when paid.",
-    "Match payment events to open invoices, then cancel scheduled reminders when the balance clears. Route mismatches to finance.",
-    "n8n · Razorpay · Stripe · PostgreSQL",
-  ],
-  [
     "nexastudio-website",
     "NexaStudio",
     "Software",
@@ -57,26 +59,27 @@ const projects = [
 ] as const;
 export function Work() {
   const [filter, setFilter] = useState("All");
+  const cards = useRef<HTMLDivElement>(null);
+  // Phones start with three examples to keep the page short.
+  const [expanded, setExpanded] = useState(false);
   return (
-    <section id="work" className="bg-secondary/50 py-16 lg:py-20">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <AnimatedSection className="text-center">
-          <span className="inline-flex rounded-full bg-primary/10 px-3 py-1 text-sm font-medium text-primary">
-            Example projects
-          </span>
-          <h2 className="mt-5 text-3xl font-bold tracking-tight sm:text-4xl">
-            See six example builds
-          </h2>
-          <p className="mt-4 text-muted-foreground">
-            Each animation uses sample data. Open “How it works” to see the tools behind it.
-          </p>
-        </AnimatedSection>
-        <div className="my-7 flex flex-wrap justify-center gap-2">
+    <section id="work" className="studio-section">
+      <div className="studio-shell">
+        <div className="kicker">Example projects</div>
+        <h2 className="studio-title">Six examples of what we can build</h2>
+        <p className="studio-lede wide">
+          These are demonstrations with sample data, not client projects. To
+          see how we’d scope, test and hand one over, read a{" "}
+          <Link className="text-link" href="/sample-project">
+            sample first project
+          </Link>
+          .
+        </p>
+        <div className="mb-7 flex flex-wrap gap-2">
           {["All", "AI agents", "Automation", "Software"].map((f) => (
             <Button
               key={f}
-              size="sm"
-              className="rounded-full"
+              className="rounded-full max-sm:px-3"
               variant={filter === f ? "default" : "outline"}
               aria-pressed={filter === f}
               onClick={() => setFilter(f)}
@@ -85,24 +88,27 @@ export function Work() {
             </Button>
           ))}
         </div>
-        <div className="grid items-start gap-5 md:grid-cols-2 lg:grid-cols-3">
+        <div ref={cards} className="grid items-start gap-5 md:grid-cols-2 lg:grid-cols-3">
           {projects
             .filter((p) => filter === "All" || p[2] === filter)
-            .map(([slug, title, category, summary, how, stack]) => (
+            .map(([slug, title, category, summary, how, stack], i) => (
               <article
                 key={slug}
-                className="rounded-2xl border bg-card p-3 transition hover:border-primary/40 hover:shadow-lg hover:shadow-primary/5"
+                className={cn(
+                  "panel reveal p-3 transition hover:border-primary/40",
+                  filter === "All" && !expanded && i > 2 && "max-md:hidden",
+                )}
               >
                 <ProjectPreview slug={slug} />
-                <div className="px-3 pt-5 pb-3">
-                  <h3 className="text-xl font-semibold tracking-tight">
+                <div className="px-3 pt-5 pb-1">
+                  <h3 tabIndex={-1} className="text-xl font-semibold tracking-tight">
                     {title}
                   </h3>
                   <p className="mt-2 min-h-11 text-sm leading-relaxed text-muted-foreground">
                     {summary}
                   </p>
-                  <details className="group mt-4">
-                    <summary className="flex cursor-pointer items-center justify-between text-sm font-medium text-primary">
+                  <details className="group mt-2">
+                    <summary className="flex min-h-11 cursor-pointer items-center justify-between text-sm font-medium text-primary">
                       How it works
                       <ChevronDown
                         size={17}
@@ -116,6 +122,18 @@ export function Work() {
               </article>
             ))}
         </div>
+        {filter === "All" && !expanded && (
+          <Button
+            variant="outline"
+            className="mt-5 h-11 w-full md:hidden"
+            onClick={() => {
+              flushSync(() => setExpanded(true));
+              cards.current?.querySelectorAll("h3")[3]?.focus();
+            }}
+          >
+            Show all six examples
+          </Button>
+        )}
       </div>
     </section>
   );

@@ -16,6 +16,28 @@ Clients hire Sahil Saini directly for focused engineering work. When the scope r
 
 Quote a fixed scope once inputs and acceptance criteria are known. Offer paid discovery when access, data quality or dependencies remain unclear. Agree on milestones for team builds. For ongoing work, specify response windows, monthly capacity, incident ownership and what changes require a new quote.
 
+## Service groups
+
+The site lists 21 services in five groups. The five entry offers above are still where most conversations should start.
+
+| Group | Services |
+| --- | --- |
+| Automate | Workflow automation, AI agents, code to agentic workflows, voice and chat agents, document processing, knowledge assistants |
+| Connect | MCP servers, software integrations, data cleanup and migration, data pipelines and reporting |
+| Build | Custom software, products and MVPs, agent-ready stores and products, legacy modernization, AI-built app rescue |
+| Run | Agent testing, agent security and governance, monitoring, cost control and support |
+| Advise | Agentic readiness audit, fractional CTO, team training |
+
+The groups follow the barriers in [Deloitte’s August 2026 survey](https://www.deloitte.com/us/en/insights/industry/technology/path-to-agentic-transformation.html) of 501 leaders at US organizations: no unified, accessible data foundation (72%), trust and governance (70%) and integration cost and complexity (67%). Remove any service you can’t staff.
+
+## How the site turns interest into an inquiry
+
+- The project finder asks three questions, suggests one service and first project, and puts an editable brief in the contact form.
+- The sample first project shows scope, limits, tests and handover for a made-up invoice check. Swap it for a real, approved case study when you have one.
+- Each service page says what the client needs to provide, so early calls start with the right access and people.
+
+Three ideas are on hold until you supply the terms: a cost estimator, a page for agencies that want a delivery partner, and FAQ answers on code ownership and NDAs. There are no separate industry pages, because twenty near-identical ones would add little and could hurt search results.
+
 ## Industry focus
 
 Start outreach with three groups that match the current demos. Keep the wider industry selector for inbound visitors.
@@ -42,4 +64,4 @@ Review inquiries by service, engagement model and industry each month. Compare q
 
 ## Review before publication
 
-Confirm Sahil’s public name, the availability of specialists, voice-agent experience, fractional CTO coverage, supported budgets and ongoing support terms. All demonstrations and industry examples use illustrative scenarios. The prior metrics, company values and differentiators remain in source but are off the public page pending verification.
+Confirm Sahil’s public name, the availability of specialists, voice-agent experience, fractional CTO coverage, supported budgets, reply times and ongoing support terms. Add a privacy notice, because the form collects contact details. The older portfolio in this workspace uses some of the same project names with client results and testimonials; keep only what you can prove, or the two sites will contradict each other. All demonstrations and industry examples use illustrative scenarios. The prior metrics, company values and differentiators remain in source but are off the public page pending verification.

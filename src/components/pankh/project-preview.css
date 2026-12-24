@@ -427,3 +427,12 @@ article:hover .pv-window {
     content: '';
   }
 }
+/* Phones: enlarge the sample screens so their text can be read. */
+@media (max-width: 767px) {
+  .pv {
+    aspect-ratio: 1.5;
+  }
+  .pv-window {
+    scale: 1.1;
+  }
+}

@@ -2,7 +2,6 @@
 
 import { useState, useEffect } from "react";
 import {
-  ChevronDown,
   Bot,
   Check,
   Play,
@@ -11,6 +10,7 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { tools, type Tool } from "./tools";
+import { Choice } from "./choice";
 
 type Flow = {
   name: string;
@@ -122,23 +122,16 @@ export function Workflows() {
           <span>
             <i /> Interactive demo
           </span>
-          <label>
-            <select
-              aria-label="Choose a workflow"
-              value={selected}
-              onChange={(e) => {
-                select(Number(e.target.value));
-                setStep(-1);
-              }}
-            >
-              {flows.map((f, i) => (
-                <option key={f.name} value={i}>
-                  {f.name}
-                </option>
-              ))}
-            </select>
-            <ChevronDown size={16} />
-          </label>
+          <Choice
+            aria-label="Choose a workflow"
+            value={String(selected)}
+            onChange={(v) => {
+              select(Number(v));
+              setStep(-1);
+            }}
+            options={flows.map((f, i) => ({ value: String(i), label: f.name }))}
+            align="end"
+          />
         </div>
         <h2>{flow.title}</h2>
         <ol key={selected}>

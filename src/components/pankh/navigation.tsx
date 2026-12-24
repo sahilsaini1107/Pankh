@@ -1,164 +1,129 @@
-'use client';
+"use client";
 
-import { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { Menu, X } from 'lucide-react';
-import { Button } from '@/components/ui/button';
-import { cn } from '@/lib/utils';
+import { useEffect, useState } from "react";
+import Link from "next/link";
+import { Menu, X } from "lucide-react";
+import {
+  Dialog,
+  DialogClose,
+  DialogContent,
+  DialogOverlay,
+  DialogPortal,
+  DialogTitle,
+  DialogTrigger,
+} from "@radix-ui/react-dialog";
+import { cn } from "@/lib/utils";
+import { Mark } from "./logo";
+import { useDialogLink } from "./use-dialog-link";
 
 const navLinks = [
-  { label: 'Services', href: '#services' },
-  { label: 'Work', href: '#work' },
-  { label: 'Industries', href: '#industries' },
-  { label: 'Hire us', href: '#programs' },
-  { label: 'Process', href: '#process' },
-  { label: 'Technology', href: '#tech-stack' },
+  { label: "Services", href: "/#services" },
+  { label: "Examples", href: "/#work" },
+  { label: "Industries", href: "/#industries" },
+  { label: "Ways to work", href: "/#programs" },
+  { label: "Process", href: "/#process" },
+  { label: "Technology", href: "/#tech-stack" },
+  { label: "FAQ", href: "/#faq" },
 ];
 
-export function Navigation() {
+/** Set `contact` when the page has no contact form of its own. */
+export function Navigation({ contact = "#contact" }: { contact?: string }) {
   const [scrolled, setScrolled] = useState(false);
-  const [mobileOpen, setMobileOpen] = useState(false);
+  const { follow, onCloseAutoFocus } = useDialogLink();
 
   useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 20);
-    };
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
+    const update = () => setScrolled(window.scrollY > 20);
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    return () => window.removeEventListener("scroll", update);
   }, []);
 
-  const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
-    e.preventDefault();
-    setMobileOpen(false);
-    const el = document.querySelector(href);
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
-  };
-
   return (
-    <>
-      <motion.header
-        initial={{ y: -100 }}
-        animate={{ y: 0 }}
-        transition={{ duration: 0.6, ease: [0.25, 0.4, 0.25, 1] }}
-        className={cn(
-          'fixed top-0 left-0 right-0 z-50 transition-all duration-300',
-          scrolled
-            ? 'bg-background/80 backdrop-blur-xl border-b border-border shadow-sm'
-            : 'bg-background/95'
-        )}
-      >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between h-16 lg:h-20">
-            {/* Logo */}
-            <a href="#" className="flex items-center gap-2.5 group" onClick={(e) => { e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }); }}>
-              <div className="w-9 h-9 rounded-lg bg-primary flex items-center justify-center">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" className="text-primary-foreground">
-                  <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z" fill="currentColor" opacity="0.15"/>
-                  <path d="M12 2L12 22" stroke="currentColor" strokeWidth="1.5"/>
-                  <path d="M2 12L22 12" stroke="currentColor" strokeWidth="1.5"/>
-                  <path d="M4.93 4.93L19.07 19.07" stroke="currentColor" strokeWidth="1.5"/>
-                  <path d="M19.07 4.93L4.93 19.07" stroke="currentColor" strokeWidth="1.5"/>
-                  <path d="M6 6C8 4 10 3 12 2c2 1 4 2 6 4s3 4 4 6c-1 2-2 4-4 6s-4 3-6 4c-2-1-4-2-6-4S3 14 2 12c1-2 2-4 4-6z" stroke="currentColor" strokeWidth="1.5" fill="none"/>
-                </svg>
-              </div>
-              <span className="text-xl font-bold tracking-tight text-foreground">
-                Pankh
-              </span>
+    <header
+      className={cn(
+        // This class stops the header shifting when a menu hides the scrollbar.
+        "right-scroll-bar-position fixed inset-x-0 top-0 z-50 border-b transition-colors duration-300",
+        scrolled
+          ? "bg-background/90 backdrop-blur-xl shadow-sm"
+          : "border-transparent bg-background/95",
+      )}
+    >
+      <a className="skip-link" href="#main">
+        Skip to content
+      </a>
+      <div className="studio-shell flex h-16 items-center justify-between lg:h-20">
+        <Link
+          href="/"
+          className="flex min-h-11 items-center gap-2.5"
+          aria-label="Pankh home"
+          onClick={() => {
+            if (window.location.pathname === "/") window.scrollTo({ top: 0 });
+          }}
+        >
+          <Mark size={36} />
+          <span className="text-xl font-bold tracking-tight">Pankh</span>
+        </Link>
+
+        <nav className="hidden items-center lg:flex" aria-label="Main">
+          {navLinks.map((link) => (
+            <a
+              key={link.href}
+              href={link.href}
+              className="rounded-lg px-2 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground xl:px-3"
+            >
+              {link.label}
             </a>
+          ))}
+        </nav>
 
-            {/* Desktop Nav */}
-            <nav className="hidden lg:flex items-center gap-1">
-              {navLinks.map((link) => (
-                <a
-                  key={link.href}
-                  href={link.href}
-                  onClick={(e) => handleNavClick(e, link.href)}
-                  className="px-2 xl:px-3 py-2 text-sm font-medium text-muted-foreground hover:text-foreground transition-colors rounded-lg hover:bg-secondary"
-                >
-                  {link.label}
-                </a>
-              ))}
-            </nav>
-
-            {/* Desktop CTA */}
-            <div className="hidden lg:flex items-center gap-3">
-              <Button
-                size="sm"
-                className="bg-primary hover:bg-primary/90 text-primary-foreground font-medium"
-                onClick={() => {
-                  document.querySelector('#contact')?.scrollIntoView({ behavior: 'smooth' });
-                }}
+        <div className="flex items-center gap-2">
+          <a className="studio-cta small" href={contact}>
+            Start a project
+          </a>
+          <Dialog>
+            <DialogTrigger
+              className="grid size-11 place-items-center rounded-lg hover:bg-secondary lg:hidden"
+              aria-label="Open menu"
+            >
+              <Menu size={22} />
+            </DialogTrigger>
+            <DialogPortal>
+              <DialogOverlay className="fixed inset-0 z-50 bg-black/20 backdrop-blur-sm data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:animate-in data-[state=open]:fade-in-0 lg:hidden" />
+              <DialogContent
+                aria-describedby={undefined}
+                onCloseAutoFocus={onCloseAutoFocus}
+                className="fixed inset-y-0 right-0 z-50 flex w-72 flex-col border-l bg-background duration-300 data-[state=closed]:animate-out data-[state=closed]:slide-out-to-right data-[state=open]:animate-in data-[state=open]:slide-in-from-right lg:hidden"
               >
-                Start a project
-              </Button>
-            </div>
-
-            {/* Mobile Toggle */}
-            <button
-              className="lg:hidden p-2 rounded-lg hover:bg-secondary transition-colors"
-              onClick={() => setMobileOpen(!mobileOpen)}
-              aria-label="Toggle menu"
-            >
-              {mobileOpen ? <X size={22} /> : <Menu size={22} />}
-            </button>
-          </div>
-        </div>
-      </motion.header>
-
-      {/* Mobile Drawer */}
-      <AnimatePresence>
-        {mobileOpen && (
-          <>
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              className="fixed inset-0 bg-black/20 backdrop-blur-sm z-40 lg:hidden"
-              onClick={() => setMobileOpen(false)}
-            />
-            <motion.div
-              initial={{ x: '100%' }}
-              animate={{ x: 0 }}
-              exit={{ x: '100%' }}
-              transition={{ type: 'spring', damping: 30, stiffness: 300 }}
-              className="fixed top-0 right-0 bottom-0 w-72 bg-background border-l border-border z-50 lg:hidden flex flex-col"
-            >
-              <div className="flex items-center justify-between p-4 border-b border-border">
-                <span className="text-lg font-bold">Pankh</span>
-                <button aria-label="Close menu" onClick={() => setMobileOpen(false)} className="p-2 rounded-lg hover:bg-secondary">
-                  <X size={20} />
-                </button>
-              </div>
-              <nav className="flex flex-col p-4 gap-1 overflow-y-auto">
-                {navLinks.map((link) => (
-                  <a
-                    key={link.href}
-                    href={link.href}
-                    onClick={(e) => handleNavClick(e, link.href)}
-                    className="px-4 py-3 text-sm font-medium text-muted-foreground hover:text-foreground hover:bg-secondary rounded-lg transition-colors"
+                <div className="flex items-center justify-between border-b py-2.5 pr-3 pl-5">
+                  <DialogTitle className="text-lg font-bold">Menu</DialogTitle>
+                  <DialogClose
+                    className="grid size-11 place-items-center rounded-lg hover:bg-secondary"
+                    aria-label="Close menu"
                   >
-                    {link.label}
-                  </a>
-                ))}
-                <div className="mt-4 pt-4 border-t border-border space-y-2">
-
-                  <Button
-                    className="w-full bg-primary hover:bg-primary/90 text-primary-foreground"
-                    onClick={() => {
-                      setMobileOpen(false);
-                      document.querySelector('#contact')?.scrollIntoView({ behavior: 'smooth' });
-                    }}
-                  >
-                    Start a project
-                  </Button>
+                    <X size={20} />
+                  </DialogClose>
                 </div>
-              </nav>
-            </motion.div>
-          </>
-        )}
-      </AnimatePresence>
-    </>
+                <nav
+                  className="flex flex-col gap-1 overflow-y-auto p-3"
+                  aria-label="Main"
+                >
+                  {navLinks.map((link) => (
+                    <DialogClose key={link.href} asChild>
+                      <a
+                        href={link.href}
+                        onClick={() => follow(link.href.slice(1))}
+                        className="rounded-lg px-3 py-3 font-medium text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
+                      >
+                        {link.label}
+                      </a>
+                    </DialogClose>
+                  ))}
+                </nav>
+              </DialogContent>
+            </DialogPortal>
+          </Dialog>
+        </div>
+      </div>
+    </header>
   );
 }
