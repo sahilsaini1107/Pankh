@@ -76,7 +76,7 @@ export function Footer({ contact = '#contact' }: { contact?: string }) {
           {/* Brand column */}
           <div className="sm:col-span-2 lg:col-span-1">
             <div className="flex items-center gap-2.5 mb-4">
-              <Mark size={32} />
+              <Mark size={36} />
               <span className="text-lg font-bold tracking-tight text-foreground">Pankh</span>
             </div>
             <p className="text-sm text-muted-foreground leading-relaxed max-w-xs">

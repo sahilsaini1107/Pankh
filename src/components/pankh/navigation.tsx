@@ -60,7 +60,7 @@ export function Navigation({ contact = "#contact" }: { contact?: string }) {
             if (window.location.pathname === "/") window.scrollTo({ top: 0 });
           }}
         >
-          <Mark size={36} />
+          <Mark size={40} />
           <span className="text-xl font-bold tracking-tight">Pankh</span>
         </Link>
 

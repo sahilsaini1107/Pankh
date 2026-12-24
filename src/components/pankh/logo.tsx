@@ -1,34 +1,82 @@
-/** The feather mark from Brand/feather-logo-v2, simplified and in Pankh violet. */
-export function Mark({ size = 34 }: { size?: number }) {
+const quill = { x1: 24.7, y1: 91.36 };
+/** Blade outline, tip position, and gradient colors for the blade and its overlap. */
+const blades = [
+  {
+    d: "M24.7 91.36C1.82 52.82 11.3 12.25 34.09 2C54.26 16.77 55.09 58.42 24.7 91.36Z",
+    tip: { x2: 34.09, y2: 2 },
+    fill: ["#4a23c6", "#9a70ff"],
+    overlap: ["#2a119a", "#4b35e8"],
+    deep: "#1d0b7a",
+  },
+  {
+    d: "M24.7 91.36C19.81 49.32 43.58 17.93 67.16 17.82C78.85 38.3 63.55 74.57 24.7 91.36Z",
+    tip: { x2: 67.16, y2: 17.82 },
+    fill: ["#4659f2", "#86a8ff"],
+    overlap: ["#2636d6", "#3c7cf6"],
+    deep: "#1c2ab8",
+  },
+  {
+    d: "M24.7 91.36C35.81 54.91 66.72 37.95 86.21 46.67C88.48 67.91 62.8 92.06 24.7 91.36Z",
+    tip: { x2: 86.21, y2: 46.67 },
+    fill: ["#1d9be6", "#62e0ec"],
+    overlap: ["#0f86c4", "#22bcd2"],
+  },
+  {
+    d: "M24.7 91.36C46.06 66.48 76.18 64.02 88.44 77.81C82.86 95.4 54.33 105.4 24.7 91.36Z",
+    tip: { x2: 88.44, y2: 77.81 },
+    fill: ["#1bbd8a", "#7ff2bb"],
+  },
+];
+
+/**
+ * Four see-through blades open from one quill, like a wing (pankh).
+ * Source files: Brand/wing-logo.
+ */
+export function Mark({ size = 38 }: { size?: number }) {
+  const gradient = (id: string, tip: object, [from, to]: string[]) => (
+    <linearGradient key={id} id={id} gradientUnits="userSpaceOnUse" {...quill} {...tip}>
+      <stop offset="0" stopColor={from} />
+      <stop offset="1" stopColor={to} />
+    </linearGradient>
+  );
   return (
-    <svg width={size} height={size} viewBox="0 0 64 64" aria-hidden>
-      <rect width="64" height="64" rx="15" fill="#5035a2" />
-      <g transform="translate(32.8 32) scale(13.6 -13.6)">
-        <path
-          transform="translate(-0.76 0.34) rotate(-88)"
-          fill="#8b73d6"
-          d="M0 .02C.555.103.74.516.74.946.74 1.41.459 1.72 0 1.72-.459 1.72-.74 1.41-.74.946-.74.516-.555.103 0 .02Z"
-        />
-        <g transform="translate(-0.76 0.34) rotate(-66)">
-          <path
-            fill="#59c790"
-            stroke="#5035a2"
-            strokeWidth=".09"
-            d="M0 .02C.578.097.77.486.77.891.77 1.328.477 1.62 0 1.62-.477 1.62-.77 1.328-.77.891-.77.486-.578.097 0 .02Z"
-          />
-          <path
-            fill="#5035a2"
-            d="M-.039.548A.05.05 0 0 1 .039.548L.273.831A.354.354 0 1 1-.273.831Z"
-          />
-        </g>
-        <path
-          transform="translate(-1.15 -1.68) rotate(-9.24)"
-          fill="#fff"
-          stroke="#5035a2"
-          strokeWidth=".09"
-          d="M-.17.1C-.17.75-.17.8-.153.9-.264 1.25-.33 1.7-.33 2.15-.33 2.75-.182 3.3 0 3.43.182 3.3.33 2.75.33 2.15.33 1.7.264 1.25.153.9.17.8.17.75.17.1A.17.17 0 0 0-.17.1Z"
-        />
-      </g>
+    <svg width={size * 0.8} height={size} viewBox="10 0 80 100" aria-hidden>
+      <defs>
+        {blades.map((b, i) => gradient("pankh-fill-" + i, b.tip, b.fill))}
+        {blades.map(
+          (b, i) => b.overlap && gradient("pankh-overlap-" + i, b.tip, b.overlap),
+        )}
+        {blades.map((b, i) => (
+          <clipPath key={i} id={"pankh-blade-" + i}>
+            <path d={b.d} />
+          </clipPath>
+        ))}
+      </defs>
+      {blades.map((b, i) => (
+        <path key={i} d={b.d} fill={`url(#pankh-fill-${i})`} />
+      ))}
+      {blades.map(
+        (b, i) =>
+          b.overlap && (
+            <path
+              key={i}
+              d={b.d}
+              fill={`url(#pankh-overlap-${i})`}
+              clipPath={`url(#pankh-blade-${i + 1})`}
+            />
+          ),
+      )}
+      {blades.map(
+        (b, i) =>
+          b.deep && (
+            <path
+              key={i}
+              d={b.d}
+              fill={b.deep}
+              clipPath={`url(#pankh-blade-${i + 2})`}
+            />
+          ),
+      )}
     </svg>
   );
 }

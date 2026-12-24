@@ -1,4 +1,5 @@
 import { ImageResponse } from "next/og";
+import { Mark } from "@/components/pankh/logo";
 
 export const alt = "Pankh. Your industry is going agentic. Go first.";
 export const size = { width: 1200, height: 630 };
@@ -18,7 +19,9 @@ export default function Image() {
         color: "#191816",
       }}
     >
-      <div style={{ fontSize: 42, display: "flex" }}>Pankh</div>
+      <div style={{ fontSize: 42, display: "flex", alignItems: "center", gap: 18 }}>
+        <Mark size={68} /> Pankh
+      </div>
       <div
         style={{
           fontSize: 100,

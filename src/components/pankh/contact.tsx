@@ -14,7 +14,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select';
-import { ArrowRight, Send, Mail, Phone, MapPin, Linkedin } from 'lucide-react';
+import { ArrowRight, Send, Mail, MapPin, Linkedin } from 'lucide-react';
 
 // A stable function, so React only calls it when the heading appears.
 const focusOnce = (heading: HTMLElement | null) => heading?.focus();
@@ -275,17 +275,6 @@ export function Contact() {
                       <p className="text-xs text-muted-foreground">Email</p>
                       <p className="break-all text-sm font-medium text-foreground group-hover:text-primary transition-colors">
                         pankh.space@gmail.com
-                      </p>
-                    </div>
-                  </a>
-                  <a href="tel:+918949676260" className="flex items-center gap-2 px-2 py-3 sm:gap-3 sm:px-3 rounded-xl bg-secondary/50 hover:bg-secondary transition-colors group">
-                    <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center">
-                      <Phone size={18} className="text-primary" />
-                    </div>
-                    <div>
-                      <p className="text-xs text-muted-foreground">Phone</p>
-                      <p className="text-sm font-medium text-foreground group-hover:text-primary transition-colors">
-                        +91 8949676260
                       </p>
                     </div>
                   </a>
