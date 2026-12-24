@@ -18,16 +18,16 @@ const footerLinks = {
     { label: 'Startup Launch', href: '#programs' },
     { label: 'Data Migration', href: '#workflows' },
     { label: 'MCP Integrations', href: '#tech-stack' },
-    { label: 'Digital Transformation', href: '#services' },
-    { label: 'Enterprise Automation', href: '#services' },
-    { label: 'AI Transformation', href: '#services' },
+    { label: 'Legacy modernization', href: '#services' },
+    { label: 'Industry examples', href: '#industries' },
+    { label: 'Agent evaluations', href: '#services' },
     { label: 'FinTech Platforms', href: '#services' },
     { label: 'CTO as a Service', href: '#programs' },
   ],
   Company: [
     { label: 'About Us', href: '#about' },
     { label: 'Example projects', href: '#work' },
-    { label: 'Why Pankh', href: '#why-pankh' },
+    { label: 'Our process', href: '#process' },
     { label: 'Workflows', href: '#workflows' },
     { label: 'Contact', href: '#contact' },
     { label: 'Technology', href: '#tech-stack' },
@@ -85,7 +85,7 @@ export function Footer() {
               <span className="text-lg font-bold tracking-tight text-foreground">Pankh</span>
             </div>
             <p className="text-sm text-muted-foreground leading-relaxed max-w-xs">
-              Building Intelligent Products, Financial Systems, and AI-Powered Businesses.
+              Independent software engineering and AI consulting by Sahil Saini and team.
             </p>
           </div>
 

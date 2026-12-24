@@ -1,39 +1,40 @@
-'use client';
+"use client";
 
-import { Navigation } from '@/components/pankh/navigation';
-import { Workflows } from '@/components/pankh/workflows';
-import { Work } from '@/components/pankh/work';
-import { Hero } from '@/components/pankh/hero';
-import { TrustMetrics } from '@/components/pankh/trust-metrics';
-import { Services } from '@/components/pankh/services';
-import { WhyPankh } from '@/components/pankh/why-pankh';
-import { Industries } from '@/components/pankh/industries';
-import { Process } from '@/components/pankh/process';
-import { Programs } from '@/components/pankh/programs';
-import { TechStack } from '@/components/pankh/tech-stack';
-import { About } from '@/components/pankh/about';
-import { Contact } from '@/components/pankh/contact';
-import { Footer } from '@/components/pankh/footer';
+import { useState } from "react";
+import { Navigation } from "@/components/pankh/navigation";
+import { Work } from "@/components/pankh/work";
+import { Hero } from "@/components/pankh/hero";
+import { Services } from "@/components/pankh/services";
+import { Industries } from "@/components/pankh/industries";
+import { Process } from "@/components/pankh/process";
+import { Programs } from "@/components/pankh/programs";
+import { TechStack } from "@/components/pankh/tech-stack";
+import { Contact } from "@/components/pankh/contact";
+import { Footer } from "@/components/pankh/footer";
+import "./studio.css";
 
 export default function Home() {
+  const [interest, choose] = useState("");
+  const [model, setModel] = useState("");
   return (
-    <div className="min-h-screen flex flex-col">
+    <>
       <Navigation />
-      <main className="flex-1">
+      <main>
         <Hero />
-        <Workflows />
-        <Services />
+        <Services choose={choose} />
         <Work />
-        <TrustMetrics />
-        <WhyPankh />
-        <Industries />
+        <Industries choose={choose} />
+        <Programs choose={setModel} />
         <Process />
-        <Programs />
         <TechStack />
-        <About />
-        <Contact />
+        <Contact
+          interest={interest}
+          choose={choose}
+          model={model}
+          setModel={setModel}
+        />
       </main>
       <Footer />
-    </div>
+    </>
   );
 }

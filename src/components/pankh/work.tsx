@@ -65,11 +65,10 @@ export function Work() {
             Example projects
           </span>
           <h2 className="mt-5 text-3xl font-bold tracking-tight sm:text-4xl">
-            What a finished build can look like
+            See six example builds
           </h2>
           <p className="mt-4 text-muted-foreground">
-            These concepts use sample data. Open a preview to see how the tools
-            fit together.
+            Each animation uses sample data. Open “How it works” to see the tools behind it.
           </p>
         </AnimatedSection>
         <div className="my-7 flex flex-wrap justify-center gap-2">

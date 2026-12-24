@@ -13,7 +13,7 @@ const steps = [
   {
     number: '02',
     title: 'Product Strategy',
-    description: 'Define the product roadmap, feature prioritization, and success metrics aligned with business goals.',
+    description: 'Agree on a first release, a budget and how we will measure the outcome.',
     color: 'bg-pankh-accent2',
   },
   {
@@ -55,7 +55,7 @@ const steps = [
   {
     number: '09',
     title: 'Support',
-    description: 'Ongoing maintenance, monitoring, incident response, and evolutionary architecture updates.',
+    description: 'We hand over the code and operating notes, then agree on who handles incidents and updates.',
     color: 'bg-primary',
   },
 ];
@@ -75,17 +75,17 @@ const deliverables = [
 export function Process() {
   const [active, setActive] = useState(0);
   return (
-    <section id="process" className="py-20 lg:py-28 bg-secondary/50">
+    <section id="process" className="py-20 lg:py-28 bg-card">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <AnimatedSection className="text-center mb-16">
           <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 text-primary text-sm font-medium">
             Our Process
           </span>
           <h2 className="mt-6 text-3xl sm:text-4xl font-bold tracking-tight text-foreground">
-            From Concept to Scale in 9 Steps
+            How a project moves from idea to launch
           </h2>
           <p className="mt-4 text-lg text-muted-foreground max-w-2xl mx-auto">
-            We start by mapping a task with you, test a prototype against real examples and roll out in stages with monitoring and a rollback plan.
+            For one automation, we can start with a small pilot and measure the time saved. Larger projects go through these nine steps.
           </p>
         </AnimatedSection>
 

@@ -1,143 +1,178 @@
-'use client';
-
-import { AnimatedSection } from './animated-section';
+"use client";
+import { useState } from "react";
 import {
-  Code2, Plug, Database, Layers,
-  BrainCircuit,
   Workflow,
-  Landmark,
-  CloudCog,
+  Bot,
+  Cable,
+  CodeXml,
+  Database,
+  Braces,
+  ClipboardCheck,
   Wrench,
-  ArrowRight,
-} from 'lucide-react';
+  ArrowUpRight,
+  Check,
+  ChevronRight,
+} from "lucide-react";
 
-const services = [
-  {
-    icon: Code2,
-    title: 'Product Development',
-    description: 'End-to-end software development from ideation to production deployment and ongoing support.',
-    highlights: ['MVP Development', 'Full-Stack Engineering', 'Product Strategy', 'UI/UX Design'],
-    gradient: 'from-primary/20 to-primary/5',
-    iconColor: 'text-primary',
-  },
-  {
-    icon: BrainCircuit,
-    title: 'AI & Agentic Systems',
-    description: 'Custom agents use your documents to answer questions, choose tools and ask for approval before sensitive actions.',
-    highlights: ['AI Agents', 'RAG Systems', 'LLM Integration', 'Agentic Workflows'],
-    gradient: 'from-pankh-accent2/20 to-pankh-accent2/5',
-    iconColor: 'text-pankh-accent2',
-  },
+const offers = [
   {
     icon: Workflow,
-    title: 'Workflow Automation',
-    description: 'Automate repetitive tasks like email follow-ups, appointment reminders and weekly reports. Failed steps retry safely or go to a person.',
-    highlights: ['Process Mining', 'Automation Design', 'Integration', 'Scalable Pipelines'],
-    gradient: 'from-pankh-header/20 to-pankh-header/5',
-    iconColor: 'text-pankh-header',
+    title: "Workflow automation",
+    headline: "Give routine work a predictable path.",
+    body: "Walk me through one task you repeat. I map the handoffs, automate the steps with clear rules and flag the few cases that need a decision.",
+    example:
+      "An invoice arrives by email. The workflow matches it to an order and sends only discrepancies to finance.",
+    delivery: [
+      "Workflow audit and time baseline",
+      "Connected triggers, retries and alerts",
+      "Approval rules and a handover guide",
+    ],
+    stack: "n8n · Python · Webhooks",
   },
   {
-    icon: Plug,
-    title: 'MCP & System Integrations',
-    description: 'We build Model Context Protocol servers so assistants can use approved features of your software, from a stock lookup to creating a ticket.',
-    highlights: ['MCP servers', 'REST APIs', 'Webhooks', 'Access controls'],
-    gradient: 'from-primary/20 to-primary/5',
-    iconColor: 'text-primary',
+    icon: Bot,
+    title: "Custom AI agents",
+    headline: "Give customers an answer and a next step.",
+    body: "I build chat and voice agents that look up approved information, use your tools and hand complex cases to a person with the context attached.",
+    example:
+      "A support agent checks a delivery date, cites the returns policy and prepares a reply for your team.",
+    delivery: [
+      "Knowledge retrieval with sources (RAG)",
+      "Tool permissions and human handoff",
+      "Tests against real customer questions",
+    ],
+    stack: "OpenAI · Claude · LangGraph",
+  },
+  {
+    icon: Cable,
+    title: "APIs & MCP servers",
+    headline: "Let assistants use your software.",
+    body: "I connect your apps through APIs and build Model Context Protocol (MCP) servers that expose selected features to AI tools. You decide who can read, write or approve.",
+    example:
+      "Ask for stock availability in chat. The assistant checks SAP and drafts a restock ticket without placing an order.",
+    delivery: [
+      "Custom API or MCP server",
+      "Scoped access and action logs",
+      "Integration tests and developer docs",
+    ],
+    stack: "MCP · OAuth · FastAPI",
+  },
+  {
+    icon: Braces,
+    title: "Existing code to agents",
+    headline: "Turn a working script into a guided workflow.",
+    body: "Keep the business logic your team trusts. I wrap existing functions as typed tools and add an agent that can choose the next step, pause and resume.",
+    example:
+      "A nightly reconciliation script becomes an on-demand assistant that explains mismatches and asks before updating the ledger.",
+    delivery: [
+      "Code and dependency review",
+      "Agent tools with validation and checkpoints",
+      "Regression tests and a rollback path",
+    ],
+    stack: "Python · TypeScript · LangGraph",
   },
   {
     icon: Database,
-    title: 'Data Processing & Migration',
-    description: 'Extract fields from PDFs and spreadsheets, merge duplicate records and reconcile totals before moving data to a new system.',
-    highlights: ['Data cleanup', 'Validation', 'Migration', 'Reporting'],
-    gradient: 'from-pankh-info/20 to-pankh-info/5',
-    iconColor: 'text-pankh-info',
+    title: "Data cleanup & pipelines",
+    headline: "Bring scattered records into one reliable view.",
+    body: "We clean spreadsheets and database exports, extract fields from documents and build repeatable data pipelines for reporting and AI search.",
+    example:
+      "Merge three client lists, flag ambiguous matches and reconcile record counts before switching CRMs.",
+    delivery: [
+      "Data quality report and field mapping",
+      "Tested import or scheduled sync",
+      "Exception queue and reporting dashboard",
+    ],
+    stack: "SQL · Python · PostgreSQL · BigQuery",
   },
   {
-    icon: Layers,
-    title: 'Legacy Modernization',
-    description: 'Keep the system your team relies on. We add APIs, approval screens and AI assistants around older applications without a full rewrite.',
-    highlights: ['Legacy APIs', 'ERP integration', 'Phased upgrades'],
-    gradient: 'from-pankh-success/20 to-pankh-success/5',
-    iconColor: 'text-pankh-success',
+    icon: CodeXml,
+    title: "Custom software & SaaS",
+    headline: "Ship the part your off-the-shelf tools miss.",
+    body: "Start with a prototype or bring an existing product. We build web and mobile apps, internal tools, commerce sites and financial platforms with your team.",
+    example:
+      "Replace spreadsheet approvals with a client portal that shows request status, supporting files and the person responsible.",
+    delivery: [
+      "Product scope and working prototype",
+      "Application, backend and automated tests",
+      "Cloud deployment and source handover",
+    ],
+    stack: "Next.js · React · FastAPI · AWS",
   },
   {
-    icon: Landmark,
-    title: 'FinTech Engineering',
-    description: 'Financial platforms built with domain expertise in lending, payments, compliance, and risk management.',
-    highlights: ['Fund Accounting', 'Digital Lending', 'Payment Systems', 'Compliance'],
-    gradient: 'from-pankh-info/20 to-pankh-info/5',
-    iconColor: 'text-pankh-info',
-  },
-  {
-    icon: CloudCog,
-    title: 'Cloud & DevOps',
-    description: 'Scalable infrastructure design, migration, and management on AWS, Azure, and GCP.',
-    highlights: ['Cloud Architecture', 'CI/CD Pipelines', 'Kubernetes', 'Infrastructure as Code'],
-    gradient: 'from-pankh-warning/20 to-pankh-warning/5',
-    iconColor: 'text-pankh-warning',
+    icon: ClipboardCheck,
+    title: "AI audits & evaluations",
+    headline: "Find out where an agent fails before scaling it.",
+    body: "I review a prototype, an AI-generated codebase or an existing deployment. We test realistic requests, unexpected inputs and tool failures before expanding access.",
+    example:
+      "Replay support conversations to catch unsupported answers, repeated actions and missing escalations.",
+    delivery: [
+      "Prioritized risk and cost review",
+      "Reusable test set with pass criteria",
+      "Recommendations and a team walkthrough",
+    ],
+    stack: "LangSmith · Test fixtures · Production traces",
   },
   {
     icon: Wrench,
-    title: 'Maintenance & Support',
-    description: 'We take over existing code, investigate slow screens, fix bugs and monitor releases after launch.',
-    highlights: ['24/7 Monitoring', 'Performance Tuning', 'Bug Fixes', 'Architecture Evolution'],
-    gradient: 'from-pankh-success/20 to-pankh-success/5',
-    iconColor: 'text-pankh-success',
+    title: "Modernization & support",
+    headline: "Improve the software you already depend on.",
+    body: "We fix bugs, upgrade dependencies, improve uptime and add integrations to legacy systems. Migrate one piece at a time with a plan to reverse each release.",
+    example:
+      "Connect an older ERP to a new storefront while the warehouse keeps using its existing screens.",
+    delivery: [
+      "System health check and upgrade plan",
+      "Monitoring, backups and deployment checks",
+      "Ongoing maintenance or fractional CTO support",
+    ],
+    stack: "Docker · CI/CD · Cloud infrastructure",
   },
 ];
-
-export function Services() {
+export function Services({ choose }: { choose: (value: string) => void }) {
+  const [active, set] = useState(0);
+  const service = offers[active];
   return (
-    <section id="services" className="py-20 lg:py-28">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <AnimatedSection className="text-center mb-16">
-          <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 text-primary text-sm font-medium">
-            What We Do
-          </span>
-          <h2 className="mt-6 text-3xl sm:text-4xl font-bold tracking-tight text-foreground">
-            End-to-End Technology Services
-          </h2>
-          <p className="mt-4 text-lg text-muted-foreground max-w-2xl mx-auto">
-            Start with a single task, modernize a system you already run, or build a new product with us.
-          </p>
-        </AnimatedSection>
-
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {services.map((service, index) => (
-            <AnimatedSection key={service.title} delay={index * 0.08}>
-              <div className="group relative p-6 rounded-2xl bg-card border border-border hover:border-primary/30 hover:shadow-xl hover:shadow-primary/5 transition-all duration-300 h-full overflow-hidden">
-                {/* Gradient background on hover */}
-                <div className={`absolute inset-0 bg-gradient-to-br ${service.gradient} opacity-0 group-hover:opacity-100 transition-opacity duration-300`} />
-
-                <div className="relative z-10">
-                  <div className={`w-12 h-12 rounded-xl bg-gradient-to-br ${service.gradient} flex items-center justify-center mb-4 group-hover:scale-110 transition-transform duration-300`}>
-                    <service.icon className={`w-6 h-6 ${service.iconColor}`} />
-                  </div>
-
-                  <h3 className="text-lg font-semibold text-foreground group-hover:text-primary transition-colors">
-                    {service.title}
-                  </h3>
-
-                  <p className="mt-2 text-sm text-muted-foreground leading-relaxed">
-                    {service.description}
-                  </p>
-
-                  <div className="mt-4 flex flex-wrap gap-2">
-                    {service.highlights.map((h) => (
-                      <span
-                        key={h}
-                        className="text-xs px-2.5 py-1 rounded-full bg-secondary text-muted-foreground font-medium"
-                      >
-                        {h}
-                      </span>
-                    ))}
-                  </div>
-
-                  <a href="#contact" className="mt-4 inline-flex items-center gap-1 text-sm font-medium text-primary hover:underline" aria-label={`Discuss ${service.title}`}>Discuss a project <ArrowRight size={14} /></a>
-                </div>
-              </div>
-            </AnimatedSection>
-          ))}
+    <section className="studio-section" id="services">
+      <div className="studio-shell">
+        <div className="kicker">Services</div>
+        <h2 className="studio-title">What do you need help with?</h2>
+        <div className="service-browser">
+          <div role="group" aria-label="Select a service">
+            {offers.map(({ icon: Icon, title }, i) => (
+              <button
+                key={title}
+                aria-pressed={active === i}
+                onClick={() => set(i)}
+              >
+                <Icon />
+                {title}
+                <ChevronRight />
+              </button>
+            ))}
+          </div>
+          <article key={active} aria-live="polite">
+            <div className="tool-tags">{service.stack}</div>
+            <h3>{service.headline}</h3>
+            <p>{service.body}</p>
+            <ul>
+              {service.delivery.map((d) => (
+                <li key={d}>
+                  <Check />
+                  {d}
+                </li>
+              ))}
+            </ul>
+            <p className="service-example">
+              <strong>For example</strong> {service.example}
+            </p>
+            <a
+              href="#contact"
+              className="studio-link"
+              onClick={() => choose(service.title)}
+            >
+              Discuss this service <ArrowUpRight />
+            </a>
+          </article>
         </div>
       </div>
     </section>

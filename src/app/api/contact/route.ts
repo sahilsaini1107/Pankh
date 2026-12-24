@@ -7,6 +7,8 @@ const inquiry = z.object({
   phone: z.string().max(50).optional(),
   company: z.string().max(150).optional(),
   budget: z.string().max(50).optional(),
+  model: z.string().max(50).optional(),
+  interest: z.string().max(120).optional(),
   timeline: z.string().max(50).optional(),
 });
 
@@ -21,6 +23,8 @@ export async function POST(request: Request) {
     parsed.data;
   const details = [
     message,
+    parsed.data.interest && "Project: " + parsed.data.interest,
+    parsed.data.model && "Engagement: " + parsed.data.model,
     phone && "Phone: " + phone,
     timeline && "Timeline: " + timeline,
   ]
