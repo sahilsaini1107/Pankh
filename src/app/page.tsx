@@ -37,7 +37,6 @@ export default function Home() {
             logo: url + "/apple-icon.png",
             description,
             email: "pankh.space@gmail.com",
-            telephone: "+918949676260",
             address: { "@type": "PostalAddress", addressCountry: "IN" },
             founder: { "@type": "Person", name: "Sahil Saini" },
           },
