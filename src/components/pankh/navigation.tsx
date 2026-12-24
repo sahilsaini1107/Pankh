@@ -7,7 +7,9 @@ import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 
 const navLinks = [
+  { label: 'Workflows', href: '#workflows' },
   { label: 'Services', href: '#services' },
+  { label: 'Work', href: '#work' },
   { label: 'Why Pankh', href: '#why-pankh' },
   { label: 'Industries', href: '#industries' },
   { label: 'Process', href: '#process' },
@@ -75,7 +77,7 @@ export function Navigation() {
                   key={link.href}
                   href={link.href}
                   onClick={(e) => handleNavClick(e, link.href)}
-                  className="px-4 py-2 text-sm font-medium text-muted-foreground hover:text-foreground transition-colors rounded-lg hover:bg-secondary"
+                  className="px-2 xl:px-3 py-2 text-sm font-medium text-muted-foreground hover:text-foreground transition-colors rounded-lg hover:bg-secondary"
                 >
                   {link.label}
                 </a>
@@ -84,16 +86,6 @@ export function Navigation() {
 
             {/* Desktop CTA */}
             <div className="hidden lg:flex items-center gap-3">
-              <Button
-                variant="ghost"
-                size="sm"
-                className="text-muted-foreground hover:text-foreground"
-                onClick={() => {
-                  document.querySelector('#contact')?.scrollIntoView({ behavior: 'smooth' });
-                }}
-              >
-                Contact
-              </Button>
               <Button
                 size="sm"
                 className="bg-primary hover:bg-primary/90 text-primary-foreground font-medium"
@@ -137,11 +129,11 @@ export function Navigation() {
             >
               <div className="flex items-center justify-between p-4 border-b border-border">
                 <span className="text-lg font-bold">Pankh</span>
-                <button onClick={() => setMobileOpen(false)} className="p-2 rounded-lg hover:bg-secondary">
+                <button aria-label="Close menu" onClick={() => setMobileOpen(false)} className="p-2 rounded-lg hover:bg-secondary">
                   <X size={20} />
                 </button>
               </div>
-              <nav className="flex flex-col p-4 gap-1">
+              <nav className="flex flex-col p-4 gap-1 overflow-y-auto">
                 {navLinks.map((link) => (
                   <a
                     key={link.href}

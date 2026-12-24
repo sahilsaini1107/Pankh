@@ -26,9 +26,32 @@ export function Contact() {
   });
   const [submitted, setSubmitted] = useState(false);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const [pending, setPending] = useState(false);
+  const [error, setError] = useState('');
+
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setSubmitted(true);
+    if (pending) return;
+    setPending(true);
+    setError('');
+    try {
+      const result = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(formData),
+      });
+      if (result.status === 400) {
+        setError('Check your name, email and project description.');
+      } else if (result.ok && (await result.json()).received) {
+        setSubmitted(true);
+      } else {
+        setError('We couldn’t confirm delivery. You can send your details by email.');
+      }
+    } catch {
+      setError('We couldn’t reach the inbox. Please try again or email us.');
+    } finally {
+      setPending(false);
+    }
   };
 
   const handleChange = (field: string, value: string) => {
@@ -43,10 +66,10 @@ export function Contact() {
             Get In Touch
           </span>
           <h2 className="mt-6 text-3xl sm:text-4xl font-bold tracking-tight text-foreground">
-            Let&apos;s Build Something Exceptional
+            What would you like to build or automate?
           </h2>
           <p className="mt-4 text-lg text-muted-foreground max-w-2xl mx-auto">
-            Ready to turn your idea into reality? Book a free discovery call or tell us about your project.
+            Tell us about your project or request a free discovery call.
             We respond within 24 hours.
           </p>
         </AnimatedSection>
@@ -59,10 +82,11 @@ export function Contact() {
                 <form onSubmit={handleSubmit} className="space-y-5">
                   <div className="grid sm:grid-cols-2 gap-5">
                     <div>
-                      <label className="text-sm font-medium text-foreground mb-1.5 block">
+                      <label htmlFor="inquiry-name" className="text-sm font-medium text-foreground mb-1.5 block">
                         Full Name <span className="text-destructive">*</span>
                       </label>
                       <Input
+                        id="inquiry-name"
                         placeholder="John Doe"
                         required
                         value={formData.name}
@@ -71,10 +95,11 @@ export function Contact() {
                       />
                     </div>
                     <div>
-                      <label className="text-sm font-medium text-foreground mb-1.5 block">
+                      <label htmlFor="inquiry-company" className="text-sm font-medium text-foreground mb-1.5 block">
                         Company / Individual
                       </label>
                       <Input
+                        id="inquiry-company"
                         placeholder="Your Company or Individual"
                         value={formData.company}
                         onChange={(e) => handleChange('company', e.target.value)}
@@ -85,10 +110,11 @@ export function Contact() {
 
                   <div className="grid sm:grid-cols-2 gap-5">
                     <div>
-                      <label className="text-sm font-medium text-foreground mb-1.5 block">
-                        Business Email <span className="text-destructive">*</span>
+                      <label htmlFor="inquiry-email" className="text-sm font-medium text-foreground mb-1.5 block">
+                        Email <span className="text-destructive">*</span>
                       </label>
                       <Input
+                        id="inquiry-email"
                         type="email"
                         placeholder="john@company.com"
                         required
@@ -98,10 +124,11 @@ export function Contact() {
                       />
                     </div>
                     <div>
-                      <label className="text-sm font-medium text-foreground mb-1.5 block">
+                      <label htmlFor="inquiry-phone" className="text-sm font-medium text-foreground mb-1.5 block">
                         Phone
                       </label>
                       <Input
+                        id="inquiry-phone"
                         type="tel"
                         placeholder="+91 8949676260"
                         value={formData.phone}
@@ -113,11 +140,11 @@ export function Contact() {
 
                   <div className="grid sm:grid-cols-2 gap-5">
                     <div>
-                      <label className="text-sm font-medium text-foreground mb-1.5 block">
+                      <label htmlFor="inquiry-budget" className="text-sm font-medium text-foreground mb-1.5 block">
                         Estimated Budget
                       </label>
                       <Select value={formData.budget} onValueChange={(v) => handleChange('budget', v)}>
-                        <SelectTrigger className="h-11">
+                        <SelectTrigger id="inquiry-budget" className="h-11">
                           <SelectValue placeholder="Select budget range" />
                         </SelectTrigger>
                         <SelectContent>
@@ -130,11 +157,11 @@ export function Contact() {
                       </Select>
                     </div>
                     <div>
-                      <label className="text-sm font-medium text-foreground mb-1.5 block">
+                      <label htmlFor="inquiry-timeline" className="text-sm font-medium text-foreground mb-1.5 block">
                         Timeline
                       </label>
                       <Select value={formData.timeline} onValueChange={(v) => handleChange('timeline', v)}>
-                        <SelectTrigger className="h-11">
+                        <SelectTrigger id="inquiry-timeline" className="h-11">
                           <SelectValue placeholder="Select timeline" />
                         </SelectTrigger>
                         <SelectContent>
@@ -148,12 +175,14 @@ export function Contact() {
                   </div>
 
                   <div>
-                    <label className="text-sm font-medium text-foreground mb-1.5 block">
+                    <label htmlFor="inquiry-message" className="text-sm font-medium text-foreground mb-1.5 block">
                       Project Description <span className="text-destructive">*</span>
                     </label>
                     <Textarea
-                      placeholder="Tell us about your project, goals, and any specific requirements..."
+                        id="inquiry-message"
+                      placeholder="Which task takes up your time? What software do you use today?"
                       required
+                      maxLength={3500}
                       rows={5}
                       value={formData.message}
                       onChange={(e) => handleChange('message', e.target.value)}
@@ -161,12 +190,19 @@ export function Contact() {
                     />
                   </div>
 
+                  {error && (
+                    <p role="alert" className="text-sm text-destructive">
+                      {error}{' '}
+                      <a className="underline" href={'mailto:pankh.space@gmail.com?subject=Pankh%20inquiry&body=' + encodeURIComponent(Object.entries(formData).filter(([,v]) => v).map(([k,v]) => k + ': ' + v).join('\n'))}>Open email draft</a>
+                    </p>
+                  )}
                   <Button
+                    disabled={pending}
                     type="submit"
                     size="lg"
                     className="w-full bg-primary hover:bg-primary/90 text-primary-foreground font-medium group"
                   >
-                    Send Message
+                    {pending ? 'Sending…' : 'Send Message'}
                     <Send size={16} className="ml-2 group-hover:translate-x-1 transition-transform" />
                   </Button>
                 </form>
@@ -177,7 +213,7 @@ export function Contact() {
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
                     </svg>
                   </div>
-                  <h3 className="text-xl font-semibold text-foreground">Message Sent!</h3>
+                  <h3 className="text-xl font-semibold text-foreground">Request received</h3>
                   <p className="mt-2 text-muted-foreground">
                     Thank you for reaching out. We&apos;ll get back to you within 24 hours.
                   </p>
@@ -203,13 +239,13 @@ export function Contact() {
               <div className="rounded-2xl bg-card border border-border p-6">
                 <h3 className="text-base font-semibold text-foreground mb-4">Quick Contact</h3>
                 <div className="space-y-4">
-                  <a href="mailto:pankh.space@gmail.com" className="flex items-center gap-3 p-3 rounded-xl bg-secondary/50 hover:bg-secondary transition-colors group">
+                  <a href="mailto:pankh.space@gmail.com" className="flex items-center gap-2 px-2 py-3 sm:gap-3 sm:px-3 rounded-xl bg-secondary/50 hover:bg-secondary transition-colors group">
                     <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center">
                       <Mail size={18} className="text-primary" />
                     </div>
                     <div>
                       <p className="text-xs text-muted-foreground">Email</p>
-                      <p className="text-sm font-medium text-foreground group-hover:text-primary transition-colors">
+                      <p className="break-all text-sm font-medium text-foreground group-hover:text-primary transition-colors">
                         pankh.space@gmail.com
                       </p>
                     </div>
@@ -234,7 +270,8 @@ export function Contact() {
                       <p className="text-sm font-medium text-foreground">India</p>
                     </div>
                   </div>
-                  <a href="#" className="flex items-center gap-3 p-3 rounded-xl bg-secondary/50 hover:bg-secondary transition-colors group">
+                  {process.env.NEXT_PUBLIC_LINKEDIN_URL && (
+                  <a href={process.env.NEXT_PUBLIC_LINKEDIN_URL} className="flex items-center gap-3 p-3 rounded-xl bg-secondary/50 hover:bg-secondary transition-colors group">
                     <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center">
                       <Linkedin size={18} className="text-primary" />
                     </div>
@@ -245,6 +282,7 @@ export function Contact() {
                       </p>
                     </div>
                   </a>
+                  )}
                 </div>
               </div>
 

@@ -1,4 +1,5 @@
 'use client';
+import { Directory } from './directory';
 
 import { AnimatedSection } from './animated-section';
 
@@ -10,12 +11,12 @@ const techCategories = [
   },
   {
     name: 'Backend',
-    technologies: ['Node.js', 'Python', 'Django', '.NET', 'Go', 'Rust'],
+    technologies: ['Node.js', 'Python', 'FastAPI', 'Django', '.NET', 'Go', 'Rust'],
     color: 'text-pankh-accent2',
   },
   {
     name: 'Databases',
-    technologies: ['PostgreSQL', 'SQL Server', 'MongoDB', 'Redis', 'Elasticsearch', 'DynamoDB'],
+    technologies: ['PostgreSQL', 'pgvector', 'Supabase', 'Qdrant', 'SQL Server', 'MongoDB', 'Redis', 'Elasticsearch', 'DynamoDB'],
     color: 'text-pankh-header',
   },
   {
@@ -25,12 +26,12 @@ const techCategories = [
   },
   {
     name: 'AI / ML',
-    technologies: ['OpenAI', 'Claude', 'LangGraph', 'RAG', 'Agent Frameworks', 'MCP'],
+    technologies: ['OpenAI', 'Claude', 'LangGraph', 'RAG', 'Gemini', 'Pydantic AI', 'CrewAI', 'OpenAI Agents SDK', 'Claude Agent SDK', 'A2A', 'MCP'],
     color: 'text-primary',
   },
   {
     name: 'DevOps',
-    technologies: ['CI/CD', 'GitHub Actions', 'ArgoCD', 'Prometheus', 'Grafana', 'Datadog'],
+    technologies: ['n8n', 'LangSmith', 'Vercel', 'CI/CD', 'GitHub Actions', 'ArgoCD', 'Prometheus', 'Grafana', 'Datadog'],
     color: 'text-pankh-success',
   },
 ];
@@ -44,11 +45,10 @@ export function TechStack() {
             Technology Stack
           </span>
           <h2 className="mt-6 text-3xl sm:text-4xl font-bold tracking-tight text-foreground">
-            Modern Tech, Battle-Tested Stack
+            Tools that work together
           </h2>
           <p className="mt-4 text-lg text-muted-foreground max-w-2xl mx-auto">
-            We leverage cutting-edge technologies across the entire stack, choosing the right
-            tools for each unique challenge rather than forcing a one-size-fits-all approach.
+            We connect your existing tools through APIs, webhooks and MCP servers. For custom builds, we choose the stack around your data, team and deployment needs.
           </p>
         </AnimatedSection>
 
@@ -73,6 +73,8 @@ export function TechStack() {
             </AnimatedSection>
           ))}
         </div>
+
+        <Directory />
 
         {/* Products showcase hint */}
         <AnimatedSection delay={0.5} className="mt-12">

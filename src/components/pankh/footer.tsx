@@ -16,6 +16,8 @@ const footerLinks = {
   ],
   Solutions: [
     { label: 'Startup Launch', href: '#programs' },
+    { label: 'Data Migration', href: '#workflows' },
+    { label: 'MCP Integrations', href: '#tech-stack' },
     { label: 'Digital Transformation', href: '#services' },
     { label: 'Enterprise Automation', href: '#services' },
     { label: 'AI Transformation', href: '#services' },
@@ -24,11 +26,11 @@ const footerLinks = {
   ],
   Company: [
     { label: 'About Us', href: '#about' },
-    { label: 'Case Studies', href: '#why-pankh' },
-    { label: 'Innovation Lab', href: '#about' },
-    { label: 'Careers', href: '#' },
+    { label: 'Example projects', href: '#work' },
+    { label: 'Why Pankh', href: '#why-pankh' },
+    { label: 'Workflows', href: '#workflows' },
     { label: 'Contact', href: '#contact' },
-    { label: 'Blog', href: '#' },
+    { label: 'Technology', href: '#tech-stack' },
   ],
 };
 
@@ -39,7 +41,7 @@ export function Footer() {
 
   return (
     <footer className="bg-card border-t border-border">
-      {/* Newsletter */}
+      {process.env.NEXT_PUBLIC_NEWSLETTER_URL && (
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 border-b border-border">
         <AnimatedSection>
           <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
@@ -49,19 +51,22 @@ export function Footer() {
                 Get insights on product engineering, AI, and FinTech delivered to your inbox.
               </p>
             </div>
-            <div className="flex w-full lg:w-auto gap-3">
+            <form action={process.env.NEXT_PUBLIC_NEWSLETTER_URL} method="post" className="flex flex-wrap w-full lg:w-auto gap-3">
               <Input
+                name="email" aria-label="Newsletter email" required
                 placeholder="Enter your email"
                 type="email"
-                className="h-11 lg:w-72"
+                className="h-11 min-w-40 flex-1 lg:w-72"
               />
               <Button className="bg-primary hover:bg-primary/90 text-primary-foreground h-11 px-6 flex-shrink-0">
                 Subscribe
               </Button>
-            </div>
+            </form>
           </div>
         </AnimatedSection>
       </div>
+
+      )}
 
       {/* Links */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
@@ -114,12 +119,7 @@ export function Footer() {
             </p>
 
             <div className="flex items-center gap-6">
-              <a href="#" className="text-xs text-muted-foreground hover:text-primary transition-colors">
-                Privacy Policy
-              </a>
-              <a href="#" className="text-xs text-muted-foreground hover:text-primary transition-colors">
-                Terms of Service
-              </a>
+              <a className="text-xs text-muted-foreground hover:text-primary" href="#contact">Contact Pankh</a>
 
               {/* Back to top */}
               <button

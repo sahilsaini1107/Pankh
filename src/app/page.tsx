@@ -1,6 +1,8 @@
 'use client';
 
 import { Navigation } from '@/components/pankh/navigation';
+import { Workflows } from '@/components/pankh/workflows';
+import { Work } from '@/components/pankh/work';
 import { Hero } from '@/components/pankh/hero';
 import { TrustMetrics } from '@/components/pankh/trust-metrics';
 import { Services } from '@/components/pankh/services';
@@ -19,8 +21,10 @@ export default function Home() {
       <Navigation />
       <main className="flex-1">
         <Hero />
-        <TrustMetrics />
+        <Workflows />
         <Services />
+        <Work />
+        <TrustMetrics />
         <WhyPankh />
         <Industries />
         <Process />

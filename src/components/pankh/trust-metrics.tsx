@@ -56,10 +56,10 @@ export function TrustMetrics() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <AnimatedSection className="text-center mb-16">
           <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-foreground">
-            Built for Scale. Trusted by Leaders.
+            Pankh in numbers
           </h2>
           <p className="mt-4 text-lg text-muted-foreground max-w-2xl mx-auto">
-            Our track record speaks for itself. We deliver production-grade systems that power real businesses.
+            Our team works across product engineering, AI and financial systems.
           </p>
         </AnimatedSection>
 
@@ -77,22 +77,7 @@ export function TrustMetrics() {
           ))}
         </div>
 
-        {/* Client logos placeholder */}
-        <AnimatedSection delay={0.5} className="mt-16">
-          <p className="text-center text-sm text-muted-foreground mb-8">
-            Trusted by innovative companies across industries
-          </p>
-          <div className="flex flex-wrap items-center justify-center gap-8 lg:gap-16 opacity-40">
-            {['FinFlow', 'CloudSync', 'DataVault', 'NexGen', 'AlphaTech', 'QuantEdge'].map((name) => (
-              <div
-                key={name}
-                className="flex items-center justify-center h-10 px-6 rounded-lg border border-border bg-card/50"
-              >
-                <span className="text-sm font-semibold text-muted-foreground tracking-wide">{name}</span>
-              </div>
-            ))}
-          </div>
-        </AnimatedSection>
+
       </div>
     </section>
   );
